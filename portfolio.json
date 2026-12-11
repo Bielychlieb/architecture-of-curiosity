@@ -1,0 +1,165 @@
+{
+  "programme": {
+    "title": "Computing & Design Learning Programme",
+    "institution": "Singapore University of Technology and Design",
+    "dates": "30 November – 11 December 2026",
+    "credit": "Guided enrichment programme · team showcase",
+    "description": "The workshop moved between a simulated campus, a camera-guided arm and a pen mounted on a wheeled robot. Each setting gave the team a different way to see whether its instructions worked.",
+    "source": "S1"
+  },
+  "projects": [
+    {
+      "id": "jetarm",
+      "title": "Teaching JetArm to see",
+      "category": "Computer vision",
+      "tag": "Physical robotics",
+      "summary": "From a labelled camera frame to a gripper closing around a target.",
+      "image": "workshop-09.jpg",
+      "alt": "Green JetArm beside its labelling workstation",
+      "problem": "Can a camera distinguish the chosen object from distractors on the work mat and guide the gripper to it?",
+      "credit": "The workshop team drew bounding boxes around targets, trained the recognition model in Google Colab and transferred it to JetArm.",
+      "approach": "The camera supplied a frame. The trained detector identified a target region. The arm then had to translate that choice into a movement and close its gripper.",
+      "outcome": "The team showcase records a successful pickup. Its recording lets a reviewer inspect the physical setup and the movement.",
+      "limitation": "The sources document a demonstration, with no trial count or accuracy measurement. They do not establish how reliably the model generalises to a different background.",
+      "reflection": "A missed pickup leaves two separate questions. Did the camera select the intended object? Did the gripper close at the right place?",
+      "deep": "A detector can identify the correct object while the pickup still fails. Comparing the selected image region with the gripper position would help isolate a perception error from a positioning error. Repeated trials under varied lighting would test the limits of the recorded demonstration.",
+      "layers": [
+        [
+          "Perception",
+          "The camera captures the objects on the mat."
+        ],
+        [
+          "Recognition",
+          "The trained model locates the selected target."
+        ],
+        [
+          "Actuation",
+          "The arm moves and the gripper closes."
+        ]
+      ],
+      "media": [
+        [
+          "image",
+          "workshop-09.jpg",
+          "JetArm and its labelling workstation."
+        ],
+        [
+          "video",
+          "jetarm-sorting.mp4",
+          "Workshop recording of the arm at the sorting station.",
+          "jetarm-sorting-poster.jpg"
+        ]
+      ],
+      "source": "S1, S2"
+    },
+    {
+      "id": "thymio",
+      "title": "Writing with two wheels",
+      "category": "Motion control",
+      "tag": "Physical robotics",
+      "summary": "Turning the letters SUTD into a timed sequence of wheel commands.",
+      "image": "workshop-16-poster.jpg",
+      "alt": "Thymio drawing on paper with an upright pen",
+      "problem": "How can a two-wheeled robot trace a word when the available instructions are wheel speeds and time?",
+      "credit": "The workshop team used Thymio and a pen to trace SUTD. The supplied notebook records the motor targets and timing used in the lettering exercise.",
+      "approach": "Straight strokes use matching wheel targets. A pivot changes the heading, and unequal targets produce a curve. A timer advances the programme to the next stage.",
+      "outcome": "The workshop footage preserves the pen trace and movement together, so a reviewer can compare a change in heading with the resulting stroke.",
+      "limitation": "A timed turn can leave the robot a little off heading. Every stroke after the turn then starts from that changed orientation. The sources supply no error measurements.",
+      "reflection": "Paper keeps a history of the robot’s movement. An early turn can explain a later misplaced stroke.",
+      "deep": "The lettering sequence is open loop. It advances when a timer fires. Wheel feedback or an external camera could help correct drift, at the cost of sensing, calibration and more control logic. These are possible extensions.",
+      "layers": [
+        [
+          "Sequence",
+          "The programme selects the next letter stroke."
+        ],
+        [
+          "Timing",
+          "A timer holds the wheel targets for that stage."
+        ],
+        [
+          "Trace",
+          "Two wheels carry the pen across the paper."
+        ]
+      ],
+      "media": [
+        [
+          "image",
+          "workshop-16-poster.jpg",
+          "Frame from a recorded Thymio drawing run."
+        ],
+        [
+          "video",
+          "workshop-16.mp4",
+          "Workshop recording showing the pen trace on paper.",
+          "workshop-16-poster.jpg"
+        ]
+      ],
+      "source": "S1, S3"
+    },
+    {
+      "id": "delivery",
+      "title": "A route with room to wait",
+      "category": "Path planning",
+      "tag": "Simulation",
+      "summary": "Planning a campus delivery around fixed walls and a moving pedestrian.",
+      "image": "delivery-still.png",
+      "alt": "A campus delivery grid with a pedestrian, robot and obstacles",
+      "problem": "How can a delivery robot follow a short route while leaving a buffer around a moving pedestrian?",
+      "credit": "The team showcase explains the workshop controller. The replay is a supplied organiser demonstration. The workshop used AI assistance to propose changes for human review.",
+      "approach": "Breadth-first search expands legal neighbours in layers. Before moving, the controller checks Manhattan distance to the pedestrian’s predicted position. If the next move is unsafe it considers waiting or stepping aside.",
+      "outcome": "The organiser’s replay records the controller’s decisions in the campus grid.",
+      "limitation": "A shortest route through fixed obstacles does not by itself guarantee safe movement around a pedestrian. This example runs in a discrete simulation.",
+      "reflection": "Planning the route and authorising the next step answer different questions. A controller can retain a useful plan while delaying a move.",
+      "deep": "With equal-cost edges, breadth-first search finds a shortest path through a fixed graph in O(V + E) time with a visited set. Checking a moving pedestrian before each step is local. Planning with time as part of the state would represent future occupancy directly, but enlarges the search space.",
+      "layers": [
+        [
+          "Map",
+          "The grid marks walls, restricted cells and a destination."
+        ],
+        [
+          "Planner",
+          "Breadth-first search proposes a route."
+        ],
+        [
+          "Safety check",
+          "Predicted separation determines the next move."
+        ]
+      ],
+      "media": [
+        [
+          "image",
+          "delivery-still.png",
+          "First frame of the organiser’s campus simulation."
+        ],
+        [
+          "animation",
+          "delivery-demo.gif",
+          "Organiser’s recorded campus simulation."
+        ]
+      ],
+      "source": "S1, S4"
+    }
+  ],
+  "milestones": [
+    [
+      "01 DEC",
+      "Delivery simulation",
+      "A route around fixed obstacles met a moving pedestrian."
+    ],
+    [
+      "04–07 DEC",
+      "Workshop rotations",
+      "Image labelling, model transfer and competitive programming appeared across the two rotations."
+    ],
+    [
+      "08 DEC",
+      "Thymio control",
+      "A timed wheel sequence turned letter shapes into physical movement."
+    ],
+    [
+      "11 DEC",
+      "Team showcase",
+      "The programme concluded with a presentation of the workshop work."
+    ]
+  ]
+}

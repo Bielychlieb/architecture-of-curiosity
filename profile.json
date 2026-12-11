@@ -1,0 +1,121 @@
+{
+  "name": "Maximilian",
+  "fullName": "Maximilian Moyzes",
+  "school": "St Andrew’s Junior College",
+  "intro": "I use Python to explore where an approximation holds, where it drifts, and what a simple model can tell us about a complicated system.",
+  "profile": "An Olympiad problem often gives me no obvious place to start. Writing a small programme gives me another way in. I can change one quantity, watch the result and revisit the assumption that led me there.",
+  "pursuits": [
+    [
+      "Football",
+      "I’ve played since I was seven. My school team placed third in the NSG South Zone in 2022, finished fifth–eighth in League One in 2024 and won B Division League One Gold in 2025. Outside school, my team was runner-up in the 2024 ESPZEN Junior Super League U14 Championship."
+    ],
+    [
+      "Coaching",
+      "Coaching younger players taught me to change an explanation when it doesn’t reach the player in front of me."
+    ],
+    [
+      "Piano",
+      "I earned a Merit in ABRSM Grade 5 Piano Performance in 2025. Practising a difficult passage in isolation lets me hear precisely what is becoming more assured."
+    ],
+    [
+      "Chess",
+      "I enjoy looking a few moves ahead, imagining an opponent’s reply and reconsidering where my first assumption took me."
+    ]
+  ],
+  "aspiration": "The Ising model brought mathematics, physics and computing together for me. I want to deepen my Python skills, study algorithms and learn C++. Research, internships or work shadowing would help me see how people in engineering, AI and quantitative finance decide whether a model is useful.",
+  "awards": [
+    [
+      "2026",
+      "Singapore Mathematical Olympiad",
+      "Open Section",
+      "Bronze"
+    ],
+    [
+      "2025",
+      "Australian Intermediate Mathematics Olympiad",
+      "Year 10",
+      "Distinction"
+    ],
+    [
+      "2025",
+      "Singapore Mathematical Olympiad",
+      "Senior Section",
+      "Bronze"
+    ],
+    [
+      "2024",
+      "Singapore Mathematical Olympiad",
+      "Senior Section",
+      "Honourable Mention"
+    ],
+    [
+      "2025",
+      "Youth Cyber Exploration Programme CCTF",
+      "Cybersecurity",
+      "Fourth place"
+    ],
+    [
+      "2024",
+      "YBN CTF",
+      "Cybersecurity",
+      "Finalist"
+    ]
+  ],
+  "cv": "",
+  "contact": "",
+  "repo": "https://github.com/Bielychlieb",
+  "showcase": "https://bielychlieb.github.io/Workshop-website/#team",
+  "studies": [
+    {
+      "id": "taylor",
+      "title": "Taylor series",
+      "category": "Approximation",
+      "summary": "How many terms does a good approximation need?",
+      "image": "taylor.svg",
+      "alt": "Sine curve with successive Taylor polynomials near the origin",
+      "problem": "A polynomial can agree closely with a function near one point. How far does that agreement extend?",
+      "credit": "I wrote a Python visualiser and changed the number of Taylor terms to compare each approximation with the original function.",
+      "approach": "The programme plots partial sums against a reference curve. The interactive study below uses the sine expansion around zero as a worked example.",
+      "outcome": "Comparing the curves made it possible to see where they followed one another and where they began to separate.",
+      "limitation": "Agreement close to the expansion point tells little about accuracy farther away. The available project notes describe the experiment without a numerical error benchmark.",
+      "reflection": "Varying a single input turned a formula on paper into a question I could test.",
+      "deep": "For the sine example, successive odd powers have alternating signs. Computing each term from the previous one avoids repeated factorials. At a fixed point, k terms take O(k) arithmetic operations. Wider domains can need more terms for the same accuracy.",
+      "url": "https://github.com/Bielychlieb/taylor_approx",
+      "source": "G4, R1"
+    },
+    {
+      "id": "riemann",
+      "title": "Riemann sums",
+      "category": "Numerical integration",
+      "summary": "Watch a grid of rectangles approach the area under a curve.",
+      "image": "riemann.svg",
+      "alt": "Midpoint rectangles under the curve y equals x squared",
+      "problem": "What happens to an area estimate when each rectangle samples a different part of the same interval?",
+      "credit": "I built a Python programme to compare left, right and midpoint estimates, then increased the number of rectangles.",
+      "approach": "Each rectangle contributes its width times a sampled height. The repository’s midpoint routine accumulates those areas, and its plotting code draws the rectangles.",
+      "outcome": "The estimates converged as the partitions became finer, giving the definition of an integral a visible counterpart.",
+      "limitation": "A finite partition leaves an approximation error. For an increasing curve, the left and right choices approach the integral from different sides.",
+      "reflection": "Watching the estimates change made the limiting process easier for me to understand.",
+      "deep": "For x² on [0,1], the exact integral is 1/3. A midpoint sum with n rectangles evaluates the function n times, so the calculation is O(n). For this smooth function, doubling n quarters the midpoint error.",
+      "url": "https://github.com/Bielychlieb/riemann_sum",
+      "source": "G4, R2"
+    },
+    {
+      "id": "ising",
+      "title": "The Ising model",
+      "category": "Computational physics",
+      "summary": "Follow a local spin flip across a two-dimensional lattice.",
+      "image": "ising.svg",
+      "alt": "Two-colour lattice showing clusters of neighbouring spins",
+      "problem": "How do interactions between nearby spins produce a pattern across an entire lattice?",
+      "credit": "I implemented a two-dimensional Ising model in Python and used it to explore how local interactions affect the whole system.",
+      "approach": "My Python code chooses a random spin and compares it with its four neighbours across periodic boundaries. It accepts moves that lower or preserve energy. Other moves are accepted with probability exp(−ΔE/T).",
+      "outcome": "The simulation displays the lattice as the updates accumulate. Its evolving pattern connected a mathematical rule to a question in physics.",
+      "limitation": "A small lattice and a short run give a limited view of the system. A single image cannot establish an equilibrium property.",
+      "reflection": "Seeing a collective pattern emerge from small interactions is what draws me to computational physics.",
+      "deep": "The local energy check takes constant time. One sweep proposes L² flips for a lattice of side L. The browser study groups updates into sweeps for legibility. Temperature is positive and coupling is fixed at one.",
+      "url": "https://github.com/Bielychlieb/Ising-model",
+      "source": "G4, R3"
+    }
+  ]
+}
