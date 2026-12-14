@@ -118,17 +118,9 @@ const surface=$('[data-surface]');if(surface)surface.onclick=()=>{const active=s
 const explode=$('[data-explode]');if(explode){const set=()=>$('.stack').style.setProperty('--gap',(5+Number(explode.value)*.37)+'px');let manual=false;explode.oninput=()=>{manual=true;set()};set();if(!reduce.matches){let pending=false;window.addEventListener('scroll',()=>{if(manual||pending)return;pending=true;requestAnimationFrame(()=>{pending=false;const r=explode.closest('.lab').getBoundingClientRect();if(r.bottom>0&&r.top<innerHeight){const progress=Math.max(0,Math.min(1,(innerHeight-r.top)/(innerHeight+r.height)));explode.value=String(Math.round(100*Math.sin(Math.PI*progress)));set()}})},{passive:true})}}
 function bindGallery(){
   const dialog=$('dialog'),data=$('#media-data');if(!dialog||!data)return;
-  const collection=JSON.parse(data.textContent);let items=collection;const display=$('[data-display]');let index=0,opener,scrollBefore=0,startX=0;
+  const items=JSON.parse(data.textContent);const display=$('[data-display]');let index=0,opener,scrollBefore=0,startX=0;
   function render(){
     const [type,src,cap,poster]=items[index];display.replaceChildren();
-    if(type==='record'){
-      const [title,result,category,year]=cap.split(' · ');
-      const entry=document.createElement('article');entry.className='record-entry';
-      const label=document.createElement('small'),heading=document.createElement('h2'),value=document.createElement('strong'),note=document.createElement('p');
-      label.textContent=year+' / '+category;heading.textContent=title;value.textContent=result;
-      note.textContent='Source: Maximilian’s original portfolio, Academic Achievements chapter. Transcribed result.';
-      entry.append(label,heading,value,note);display.append(entry);$('[data-count]').textContent=(index+1)+' / '+items.length;return;
-    }
     const el=document.createElement(type==='document'?'iframe':type==='video'?'video':'img');el.src='media/'+src;
     if(type==='document'){el.title=cap;el.setAttribute('sandbox','');}
     if(type==='video'){el.controls=true;el.playsInline=true;el.preload='metadata';el.poster='media/'+poster;el.setAttribute('aria-label',cap)}else el.alt=cap;
@@ -136,7 +128,7 @@ function bindGallery(){
     $('[data-count]').textContent=(index+1)+' / '+items.length;
   }
   function step(direction){index=(index+direction+items.length)%items.length;render()}
-  $$('[data-media]').forEach(b=>b.onclick=e=>{e.preventDefault();opener=b;scrollBefore=scrollY;index=Number(b.dataset.media);items=collection;if(b.closest('#certificates')){items=collection.filter(item=>item[0]==='image');index=items.indexOf(collection[index])}else if(collection[0][0]==='record'){items=collection.filter(item=>item[0]==='record')}$$('main video').forEach(v=>v.pause());render();dialog.showModal();document.body.style.overflow='hidden';$('[data-close]').focus()});
+  $$('[data-media]').forEach(b=>b.onclick=e=>{e.preventDefault();opener=b;scrollBefore=scrollY;index=Number(b.dataset.media);$$('main video').forEach(v=>v.pause());render();dialog.showModal();document.body.style.overflow='hidden';$('[data-close]').focus()});
   const full=$('[data-full]');if(!dialog.requestFullscreen)full.hidden=true;else full.onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await dialog.requestFullscreen()}catch{dialog.classList.toggle('expanded')}};
   document.addEventListener('fullscreenchange',()=>full.textContent=document.fullscreenElement?'Exit full screen':'Full screen');
   $('[data-prev]').onclick=()=>step(-1);$('[data-next]').onclick=()=>step(1);$('[data-close]').onclick=()=>dialog.close();
