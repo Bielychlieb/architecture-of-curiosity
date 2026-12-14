@@ -1,0 +1,27 @@
+.universe{min-width:0;color:#f2f1e6;--brass:#dec69c;--edge:#a5d3bd36;background:radial-gradient(ellipse at 50% 40%,#1c352d,#0b1312 72%);border:1px solid var(--edge);border-radius:8px;overflow:hidden}
+.uBar,.uReadout{padding:12px 5%;position:relative}
+.uBar{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--edge)}
+.uBar span,.uOverview span{font:11px var(--mono);text-transform:uppercase;letter-spacing:.12em;color:var(--mint)}
+.universe button{color:inherit;font-size:13px;border:1px solid var(--edge);border-radius:30px;min-height:38px;cursor:pointer}
+.universe button:hover,.universe button[aria-expanded=true],.universe .hot{border-color:var(--mint);color:var(--mint)}
+.universe :focus-visible{outline:2px solid var(--brass);outline-offset:2px}
+.uSpace{position:relative;height:clamp(395px,36vw,575px);touch-action:pan-y pinch-zoom}
+.uSpace canvas{width:100%;height:100%;display:block}
+.uSpace strong,.uLabel{position:absolute;top:0;left:0;white-space:nowrap}
+.uSpace strong{pointer-events:none;font:italic 21px Georgia;text-shadow:0 1px 6px black,0 1px 6px black}
+.universe .uLabel{background:#0d1b18e8;padding:6px 12px;box-shadow:0 4px 14px #0003;transition:border-color .2s}
+.uLabel:before{content:"";display:inline-block;width:5px;height:5px;background:var(--mint);border-radius:50%;margin:0 8px 2px 0}
+.uLabel:nth-of-type(2):before{background:var(--brass)}.uLabel:nth-of-type(3):before{background:#d4e3ec}
+.uReadout{background:#0f1b19;border-top:1px solid var(--edge);min-height:108px}
+.universe .uReadout p{font-size:15px;line-height:1.5;margin:5px 0;color:#e1e9e2}
+.uReadout h3{font:italic 29px Georgia;margin:5px 0 10px}
+.uReadout small{display:block;color:#b2c4ba;font-size:13px}
+.uReadout article{display:flow-root;padding-bottom:6px}
+.uReadout article div{display:flex;gap:10px 20px;flex-wrap:wrap;clear:both;padding-top:14px}
+.uReadout a{font-size:14px;color:var(--mint);text-decoration:underline;text-underline-offset:4px}
+.uReadout img{float:right;width:29%;margin:6px 0 8px 12px;border-radius:4px}
+.uReturn{position:absolute;right:5%;top:12px;width:40px;padding:0;font-size:22px!important}
+@media(max-width:520px){.universe .uLabel{font-size:12px;padding:5px 9px}.uSpace strong{font-size:17px}.uBar span{font-size:10px}.uSpace{height:384px}.uReadout{min-height:128px}}
+.uAnnotation{pointer-events:none;position:absolute;top:79%;width:100%;text-align:center;letter-spacing:.08em;font:11px var(--mono);color:var(--brass);text-transform:uppercase;text-shadow:0 1px 4px #0b1312}
+@media(max-width:360px){.universe .uLabel{font-size:11px;padding-inline:6px}.uLabel:before{margin-right:5px}}
+@media(pointer:coarse){.universe button{min-height:44px}}
