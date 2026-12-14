@@ -100,7 +100,7 @@ function pitch(u,mini=false){
  }
  if(u<=0)return
  c.save();c.globalAlpha*=u
- const mode=demo[1],elapsed=t-began[1]
+ const mode=mini?1:demo[1],elapsed=t-began[1]
  const progress=mode===2?clamp(step/2):still()&&mode?1:mode===1?(elapsed%5)/5:mini?.77:0
  if(!mini&&mode===2)all('.steps li').forEach((el,i)=>el.classList.toggle('playing',step===i))
  const run=ease((progress-.1)/.36),pass=ease((progress-.52)/.32)
@@ -173,8 +173,8 @@ function chess(){
  const p=plane(365,365,.74,-.035),at=(x,y)=>p((x+.5)/8,(y+.5)/8)
  const mode=demo[3],elapsed=still()?3:t-began[3]
  const a=ease(elapsed/.67),b=ease((elapsed-1)/.7)
- const home=at(6,7),intro=still()||mode?0:1-ease(local*4)
- c.save();c.scale(1+intro*2,1+intro*2);c.translate(-home[0]*intro,(-home[1]+24)*intro)
+ const home=at(6,7),intro=still()||mode?0:1-ease(local*6)
+ c.save();c.scale(1+intro*.055,1+intro*.055);c.translate(-home[0]*intro*.025,6)
  const frame=rect(p,-.024,-.024,1.048,1.048)
  poly(frame.map(([x,y])=>[x,y+14]),'#301a10');poly(frame,'#bc915e')
  for(let y=0;y<8;y++)for(let x=0;x<8;x++){
@@ -203,26 +203,25 @@ function chess(){
  c.restore()
 }
 function updateLesson(i,n){
- demo[i]=n;began[i]=t;step=0;scene=i;phase=0;local=.5;scroll()
+ demo[i]=n;began[i]=t;step=0
  const block=all('.demo')[i-1]
- const stageBox=figure.getBoundingClientRect()
- if(stageBox.top<55||stageBox.bottom>innerHeight||phase>.1||scene!==i){
- const target=innerWidth<=850?Math.min(innerHeight-160,stageBox.height+96):innerHeight*.44
- window.scrollBy({top:block.getBoundingClientRect().top-target,behavior:'instant'})
- scroll()
- }
- scene=i;phase=0;local=.5
+
  block.querySelectorAll('button').forEach((b,j)=>b.setAttribute('aria-pressed',n===j))
  const copy=[[],['Move into the open area before your teammate passes.','Follow the pale marker into the gap. The pass follows the run.','Advance through the run and pass one step at a time.'],['Follow the eight notes from start to finish.','Only G, F and D repeat. Watch the change from F to D.','Only D, E and G repeat. Compare the step to E with the leap to G.'],['White to move. Both centre pawns have advanced two squares. Choose a knight move.','2. Nf3 attacks e5. After 2…Nc6 the black knight defends that pawn. Taking it now would allow a recapture.','2. Nc3 defends e4. After 2…Nf6 Black attacks that pawn, but the knight on c3 already covers it.']]
  block.querySelector('p').textContent=copy[i][n]
- if(i===1)get('.steps').hidden=n!==2
+ if(i===1){get('.steps').hidden=n!==2;next.hidden=n!==2}
  if(i===3)all('.branches span').forEach((el,j)=>el.classList.toggle('playing',j===n))
- schedule()
+ // Keep the demonstration and its controls together on short screens.
+ const panel=block.getBoundingClientRect(),stageBox=figure.getBoundingClientRect()
+ const top=innerWidth<=850?stageBox.bottom+16:innerHeight*.40
+ if(stageBox.top<54||panel.bottom>innerHeight-12||i!==scene){
+ window.scrollBy({top:panel.top-top,behavior:'instant'})
+ }
+ scroll()
 }
 all('.demo').forEach((d,i)=>d.querySelectorAll('button').forEach((b,j)=>b.onclick=()=>updateLesson(i+1,j)))
 const next=document.createElement('button')
 next.textContent='Next step →';get('.steps').after(next);next.hidden=true
-get('.steps').previousElementSibling.querySelectorAll('button').forEach((b,i)=>b.addEventListener('click',()=>next.hidden=i!==2))
 next.onclick=()=>{scene=1;phase=0;step=(step+1)%3;schedule()}
 const titles=['Football','Coaching','Piano','Chess']
 const captions=['Illustration · National School Games timeline','Illustration · Run & pass','Illustration · Silent practice sequence','Illustration · After 1. e4 e5']
@@ -311,13 +310,19 @@ function scroll(){
  scenes.get(canvas).entry=clamp((innerHeight-r.top)/max(1,r.height))
  }
  const small=innerWidth<=850&&innerHeight>540
- const line=small?figure.getBoundingClientRect().bottom+innerHeight*.17:innerHeight*.49
+ const line=small?figure.getBoundingClientRect().bottom+innerHeight*.13:innerHeight*.49
  const boxes=chapters.map(a=>a.getBoundingClientRect())
  scene=max(0,boxes.findLastIndex(b=>b.top<=line))
  const box=boxes[scene]
  local=clamp((line-box.top)/box.height)
  phase=clamp(1-(box.bottom-line)/min(box.height*.24,innerHeight*.24))
  if(scene===3)phase=clamp(1-(box.bottom-line)/145)*.87
+ // Only morph after the outgoing lesson has cleared the reading area.
+ if(scene>0){
+ const end=Math.max(...Array.from(chapters[scene].children,el=>el.getBoundingClientRect().bottom))
+ const boundary=small?line+45:line+75
+ phase*=clamp((boundary-end)/65)
+ }
  const track=get('.seasons').getBoundingClientRect()
  get('.seasons').style.setProperty('--season',clamp((line-track.top)/track.height)*98+'%')
  if(get('.installation span').dataset.scene!=String(scene)){get('.installation span').dataset.scene=scene;get('.installation span').textContent='0'+(scene+1)+' / '+titles[scene]
@@ -365,4 +370,5 @@ addEventListener('resize',scroll)
 document.addEventListener('visibilitychange',schedule)
 sync();scroll()
 })();
+
 

@@ -9,7 +9,12 @@ function setupGalaxy({chart,rows,still,lens,inspect,filter}){
  const title=document.createElement('button')
  title.className='clusterTitle';title.style.setProperty('--glint',colors[g])
  title.textContent=name
- title.onclick=()=>filter(name)
+ title.onclick=()=>{
+ filter(name)
+ const current=chart.parentElement.querySelector('[data-filter][aria-pressed=true]')
+ current.focus({preventScroll:true})
+ chart.parentElement.scrollIntoView({block:'start',behavior:still()?'instant':'smooth'})
+ }
  stage.append(title)
  const items=[]
  rows.forEach((row,i)=>{
@@ -91,7 +96,7 @@ function setupGalaxy({chart,rows,still,lens,inspect,filter}){
  if(ctx)ctx.globalAlpha=fade*(.18+.82*ease(age/2))
  const {cx,cy,arc,project,Z}=scene(g,u)
  if(active<0)stroke([[width/2,mid],[cx,cy]],colors[g]+'54')
- place(title,cx,cy+(g===3?min(110,height*.17):g===2?(mobile?76:height*.183):g===1?(mobile?96:height*.181):0))
+ place(title,cx,cy+(g===3?min(110,height*.17):g===2?(mobile?76:height*.172):g===1?(mobile?96:height*.197):0))
  items.forEach(({button,text,i,rate,phase,radius,tilt,amplitude},j)=>{
  const a=j*tau/items.length+(g===1?.57:g===0?0:.3)+.13*sin(time*rate+phase)
  let [x,y,z]=arc(a)
@@ -101,16 +106,16 @@ function setupGalaxy({chart,rows,still,lens,inspect,filter}){
  const n=items.length,cols=g===3?1:mobile?2:g===0?3:2,total=n/cols
  const cell=width/cols
  const spread=sin(Math.PI*u)
- const X=mix(x,(j%cols+.5)*cell,u)+(x-cx)*spread*.28
+ const X=mix(x+theta*(z-Z)*.48,(j%cols+.5)*cell,u)+(x-cx)*spread*.28
  const Y=mix(y,(Math.floor(j/cols)+.5)*height/total-35,u)
  const angle=time*.89+phase
  const near=(z*cos(tilt)+18*sin(angle))*radius
  const scale=1+near/1150*(1-u)
  const side=mobile?min(75,width*.184):min(width*.094,height*.157)
  const W=mix(g===3?side*1.58:side,cell*.78,u)
- const H=mix(g===3?side*1.78:side*.99,height/total-110,u)
+ const H=mix(g===3?side*1.78:side*.99,height/total-(mobile?110:95),u)
  const arrive=ease((age-.04*i)/1.36)
- const frozen=(hover===i&&u%1===0&&!drag&&active<0)||lens.open
+ const frozen=(hover===i&&u===0&&!drag&&active<0&&age>2.5&&Math.abs(goal-theta)<.001)||lens.open
  if(!frozen||!button.style.transform){
  button.style.width=W+'px';button.style.height=H+'px'
  const zoom=scale*(.42+.58*arrive)*(1+.13*(1-ease(age/2.48)))*(1+spread*.12)
@@ -130,7 +135,7 @@ function setupGalaxy({chart,rows,still,lens,inspect,filter}){
  const dt=min(.05,(now-last)/1000);last=now
  const stop=still()||paused
  pause.hidden=still()
- chart.querySelectorAll('[data-spin]').forEach(b=>b.disabled=active>=0)
+ chart.querySelectorAll('[data-spin]').forEach(b=>b.hidden=active>=0)
  if(stop)age=3
  else{age+=dt;if(hover<0)time+=dt}
  theta=mix(theta,goal,stop?1:dt*7)
@@ -143,7 +148,7 @@ function setupGalaxy({chart,rows,still,lens,inspect,filter}){
  paint();if(!stop)schedule()
  }
  function target(name){
- active=systems.findIndex(s=>s.name===name);hover=-1;goal=0
+ active=systems.findIndex(s=>s.name===name);hover=-1;goal=0;freeze=false
  systems.forEach(s=>{s.title.hidden=active>=0;s.items.forEach(({button})=>{button.classList.remove('marked');button.hidden=false;button.inert=active>=0&&name!==s.name})})
  size();hint();schedule()
  }
@@ -158,7 +163,7 @@ function setupGalaxy({chart,rows,still,lens,inspect,filter}){
  pause.onclick=()=>{paused=!paused;pause.textContent=paused?'Resume':'Pause';schedule()}
  stage.onpointerdown=e=>{drag=[e.clientX,theta];freeze=false}
  stage.onpointermove=e=>{
- if(!drag||!e.buttons)return
+ if(!drag||!e.buttons||active>=0)return
  const delta=e.clientX-drag[0]
  if(Math.abs(delta)>6){freeze=true;stage.setPointerCapture(e.pointerId);goal=max(-.58,min(.58,drag[1]+delta/width));schedule()}
  }
@@ -169,5 +174,6 @@ function setupGalaxy({chart,rows,still,lens,inspect,filter}){
  lens.addEventListener('close',schedule)
  return {target,locate}
 }
+
 
 

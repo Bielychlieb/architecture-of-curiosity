@@ -234,7 +234,7 @@ addEventListener('scroll',()=>{if(visible&&!lens.open)scrollCamera()},{passive:t
 
 $('.hactions a').onclick=()=>$('.immersive [data-filter]').click()
 all('[data-filter]').forEach(button=>button.onclick=()=>{
- if(!chart.hidden&&button.closest('#certificates'))toggleMap()
+ if(!chart.hidden&&button.closest('#certificates'))toggleMap(false)
  const name=button.dataset.filter,old=ids[wrap(goal)]
  ids=[]
  rows.forEach((r,i)=>{
@@ -255,7 +255,7 @@ all('[data-filter]').forEach(button=>button.onclick=()=>{
 const chart=$('.starChart'),overview=$('.overview')
 
 const galaxy=setupGalaxy({chart,rows,still,lens,inspect,filter:name=>all('.immersive [data-filter]').find(b=>b.dataset.filter===name)?.click()})
-function toggleMap(){
+function toggleMap(scroll=true){
  const open=chart.hidden
  chart.hidden=!open;vault.hidden=open
  $('.immersive .hdesk').hidden=open;$('.inspect').hidden=open
@@ -263,9 +263,9 @@ function toggleMap(){
  overview.textContent=open?'Return to exhibition':'Achievement Galaxy'
  if(open){
  galaxy.target($('.immersive [aria-pressed=true]').dataset.filter)
- chart.querySelector('.centre').focus({preventScroll:true})
+ $('.immersive [data-filter][aria-pressed=true]').focus({preventScroll:true})
  }else{draw();schedule()}
- $('.immersive').scrollIntoView({block:'start',behavior:still()?'instant':'smooth'})
+ if(scroll) $('.immersive').scrollIntoView({block:'start',behavior:still()?'instant':'smooth'})
 }
 overview.onclick=toggleMap
 all('[data-proof]').forEach(el=>{
