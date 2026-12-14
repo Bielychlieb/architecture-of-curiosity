@@ -1,0 +1,83 @@
+.specimen .space[data-portrait=false]{inset:32px 2% 56px}
+.specimen .space canvas{pointer-events:auto;cursor:grab;touch-action:pan-y;inset:0}
+.specimen .space canvas:active{cursor:grabbing}
+.specimen .space img{inset:0}
+.specimen figcaption{gap:7px;flex-wrap:wrap}
+.mathName{margin-right:auto}
+.specimen button,#geometryLab button,#geometryLab select{font:13px "Segoe UI",Arial,sans-serif;min-height:40px;padding:7px 12px;color:#e4f3ea;border:1px solid #49645a;background:#12221f;border-radius:4px;cursor:pointer}
+.specimen [data-explore],#geometryLab button:hover,.specimen button:hover,#geometryLab .labSteps [aria-pressed=true]{background:var(--mint);color:#12201a}
+.specimen :focus-visible,#geometryLab :focus-visible{outline:2px solid #f0d4a1;outline-offset:2px}
+.labStat{display:none}
+#geometryLab{color:#edf1e8;background:radial-gradient(circle at 30% 40%,#1c3129,#0e1918 65%);padding:0;width:min(1240px,96vw);max-width:none;height:auto;max-height:94dvh;overscroll-behavior:contain;overflow:auto}
+#geometryLab::backdrop{background:#060f10ed}
+.labTop,.labPick,.camBar,.labReset{display:flex;gap:9px;align-items:center;justify-content:space-between}
+.labTop{padding:16px 24px;position:sticky;top:0;z-index:5;background:#10201dfc;border-bottom:1px solid #ffffff20}
+#geometryLab h2{font:normal clamp(23px,3vw,42px)/1.1 Georgia;margin:0;letter-spacing:-.04em}
+#geometryLab em{color:var(--mint)}
+.labGrid{padding:20px 24px;display:grid;grid-template-columns:1.45fr 1fr;gap:3.2%}
+.labLeft,.labRight{min-width:0}
+.labLeft{position:sticky;top:92px;align-self:start}
+.labPick label{width:50%;color:#bfd4c7;font-size:13px;min-width:0}
+#geometryLab select{width:100%;display:block;margin:4px 0 12px;font-size:16px}
+#geometryLab .specimen{aspect-ratio:auto;height:clamp(300px,47dvh,565px);animation:none}
+#geometryLab .space{inset:30px 1% 54px}
+#geometryLab .space img{max-height:none}
+#geometryLab [data-explore]{display:none}
+#geometryLab .labStat{display:block;position:absolute;top:-16px;right:0;font:11px var(--mono);color:#c2d1c9}
+#geometryLab .plate-head span:last-child{display:none}
+.camBar{justify-content:center;margin:10px auto 15px}
+#geometryLab button{min-width:42px}
+.labSteps{display:grid;grid-template-columns:repeat(5,1fr);gap:5px}
+#geometryLab .labSteps button{padding:7px 2px;font-size:13px}
+.labSteps small{display:block;font:11px var(--mono);opacity:.87}
+#geometryLab p{font-size:15px;line-height:1.5;color:#d1dfd6;margin:8px 0 14px}
+#geometryLab .labHint,#geometryLab .labNote{font-size:13px;color:#b4cabe}
+.mathKind{color:var(--mint);font:12px var(--mono);text-transform:uppercase;letter-spacing:.06em}
+#geometryLab h3{font:normal 32px Georgia;margin:6px 0}
+.mathRule{font:14px/1.6 var(--mono);padding:12px 14px;border-left:2px solid #90b7a3;background:#081210a8;overflow-wrap:anywhere}
+.formula{white-space:pre-wrap}
+.mathDomain{font-size:12px;color:#aec6b9;margin:7px 0}
+.mathVals{display:flex;gap:12px;flex-wrap:wrap;color:var(--mint)}
+.changed{color:#f2d092;text-decoration:underline;text-underline-offset:3px}
+.labRanges{margin:14px 0}
+.labRanges label{display:block;font-size:14px}
+.labRanges output{float:right;color:#f3d6a2;font:14px var(--mono)}
+.labRanges input{display:block;width:100%;accent-color:var(--mint);margin:0;height:24px;cursor:pointer}
+@media(max-width:1050px){.labGrid{padding:16px;gap:18px;grid-template-columns:1.15fr 1fr}.specimen figcaption{left:10px;right:10px}.specimen button{font-size:12px;padding:6px 8px}}
+@media(max-width:820px){
+#geometryLab{width:100vw;height:100dvh;max-height:none;border:none;border-radius:0}
+.labTop{padding:8px 12px;height:64px}
+.labGrid{display:block;padding:0 12px 25px}
+.labLeft{position:static}
+.labMount{position:sticky;top:64px;background:#10201d;z-index:2}
+.labPick{padding-top:10px}
+#geometryLab .specimen{height:clamp(224px,36dvh,380px)}
+#geometryLab .labSteps button{font-size:11px}
+#geometryLab .labStat{font-size:10px}
+#geometryLab .camBar button{padding:6px 9px}
+.labRight{padding-top:10px;border-top:1px solid #ffffff24}
+.labRanges input{height:34px}
+}
+@media(max-width:500px){.hero .specimen{aspect-ratio:auto;height:340px}.hero .mathName{width:100%}.hero .specimen .space{bottom:84px}.hero .specimen button{min-height:44px}}
+@media(max-height:650px){.labLeft,.labMount{position:static}}
+
+@media(max-width:820px) and (min-height:550px){
+ .labLeft{display:contents}
+ .labMount{position:sticky;top:64px;box-shadow:0 12px 24px #0b1819a8}
+ #geometryLab{scroll-padding-top:calc(64px + clamp(224px,36dvh,380px) + 10px)}
+ #geometryLab .specimen{height:clamp(224px,36dvh,380px)}
+ .labRanges input{scroll-margin-bottom:20px}
+}
+@media(max-width:380px){
+ #geometryLab .specimen figcaption{left:8px;right:8px;font-size:10px}
+ #geometryLab .specimen button{padding:5px 7px;font-size:12px}
+ #geometryLab .labSteps{gap:3px}
+ #geometryLab .labSteps button{font-size:10px}
+ .labReset button{padding:6px!important}
+}
+@media(max-height:760px) and (min-width:821px){.labLeft{position:static}}
+@media(pointer:coarse){#geometryLab button,#geometryLab select{min-height:44px}}
+#geometryLab .labTop button{white-space:nowrap}
+.mathRule mark{background:#ebc27728;color:#ffdc9f}
+.labFallback{font:14px/1.5 Georgia;color:var(--mint);position:absolute;inset:auto 12px 38px;text-align:center}
+

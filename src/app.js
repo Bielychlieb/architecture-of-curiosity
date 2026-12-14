@@ -98,7 +98,7 @@ function startCore(){
   if('IntersectionObserver' in window)new IntersectionObserver(([e])=>{visible=e.isIntersecting;schedule()}).observe(plate);else visible=true;
   document.addEventListener('visibilitychange',schedule);window.addEventListener('pagehide',()=>{visible=false;schedule();mesh=null});window.addEventListener('pageshow',e=>{if(e.persisted){visible=plate.getBoundingClientRect().bottom>0;schedule()}});sync();
 }
-startCore();
+if(!document.querySelector('#geometryLab')||!window.initGeometryLab)startCore();else window.initGeometryLab({readStore,saveStore});
 const model=$('[data-model]');
 if(model&&window.Models){
   const name=model.dataset.model,diagram=$('.diagram',model),range=$('input',model),sample=$('select',model),out=$('output',model);
