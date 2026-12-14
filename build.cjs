@@ -7,6 +7,7 @@ fs.mkdirSync(out,{recursive:true});
 fs.mkdirSync(path.join(out,'media'),{recursive:true});
 const groups=require('./src/content/certificates.json');
 const assets=new Set(Object.values(groups).flat().map(row=>row[4]).filter(Boolean));
+for(const f of [...assets])assets.add('preview-'+f+'.webp');
 for(const p of [...profile.studies,...work.projects]){
   if(p.image&&!['taylor.svg','riemann.svg','ising.svg'].includes(p.image))assets.add(p.image);
   for(const [,file,,poster] of p.media||[]){assets.add(file);if(poster)assets.add(poster)}
@@ -17,7 +18,7 @@ for(const file of assets){
   if(path.basename(file)!==file||file.startsWith('.'))throw new Error('Expected a public media filename');
   fs.copyFileSync(path.join(src,'media',file),path.join(out,'media',file));
 }
-for(const name of ['style.css','app.js','exhibition.js','scenes/core.js','scenes/models.js'])fs.copyFileSync(path.join(src,name),path.join(out,path.basename(name)));
+for(const name of ['hall.css','hall.js','style.css','app.js','exhibition.js','scenes/core.js','scenes/models.js'])fs.copyFileSync(path.join(src,name),path.join(out,path.basename(name)));
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const deck=[...profile.studies,...work.projects];
 const chapters=[['home','Home'],['profile','Personal profile'],['academics','Academic achievements'],['certificates','Certificates'],['projects','Technical projects'],['pursuits','Nonacademic pursuits'],['aspirations','Aspirations']];
@@ -34,33 +35,33 @@ write('media/taylor.svg',models.taylor());write('media/riemann.svg',models.riema
 const tag=(s)=>`<div class="eyebrow"><i></i>${esc(s)}</div>`;
 const card=(p,i)=>`<a class="card" href="${p.id}.html" style="--tint:${['#a9ddcc','#d9c6e7','#e5c39a'][i%3]}"><div class="thumb" style="view-transition-name:exhibit-${p.id}"><img loading="lazy" width="460" height="230" src="media/${p.image}" alt="${esc(p.alt)}"><span class="fig">FIG. ${String(i+1).padStart(2,'0')}</span></div><div class="card-line"><small>${esc(p.category)}</small><span>↗</span></div><h3>${esc(p.title)}</h3><p>${esc(p.summary)}</p></a>`;
 const scans=Object.values(groups).flat();
-const awards=scans.map(([year,title,section,result])=>`<li><time>${year}</time><div><strong>${esc(title)}</strong><small>${esc(section)}</small></div><b>${esc(result)}</b></li>`).join('');
-const scopeNote='<p class="source-note"><a href="index.html#certificates">Inspect all 15 certificates and medals ↗</a></p>';
+
+
 const portrait=profile.portrait||null;
 const hero=`<section class="hero" id="home"><div class="frame hero-grid"><div class="hero-copy"><div class="eyebrow"><i></i>Student portfolio / <span data-flap aria-hidden="true">Mathematics</span><span class="sr-only">Mathematics, computing and physics</span></div><h1>The architecture<br>of <em>curiosity.</em></h1><p>I’m <strong>Maximilian</strong>, a student at St Andrew’s Junior College. ${esc(profile.intro)}</p><div class="actions"><a class="btn mint" href="#projects">Explore portfolio <span>↓</span></a><a class="btn outline" href="review.html">Quick Review ${arrow}</a></div><a class="hero-proof" href="#academics">SMO Open Bronze <i>·</i> AIMO Distinction ↗</a></div><figure class="specimen" aria-label="Interactive mathematical sculpture"><div class="plate-head"><span>FIG. 01</span><span>${portrait?'PARTICLE PORTRAIT':'SPATIAL STUDY'}</span></div><div class="space" data-portrait="${!!portrait}"><div class="orbit"></div><div class="orbit two"></div><img src="media/${portrait?esc(portrait.photo):'core.svg'}" alt="${portrait?esc(portrait.alt):'Three interwoven lobes of a mint wireframe trefoil knot'}"><canvas aria-hidden="true"></canvas><span class="axis x">X</span><span class="axis y">Y</span></div><figcaption><span><b></b> ${portrait?esc(profile.name):'Parametric trefoil'}</span><button class="motion js-only" type="button" data-motion>Pause motion</button></figcaption></figure></div><div class="frame hero-strip"><span><b>01</b> / 06 &nbsp; HOME</span><div class="segments">${chapters.map(([id,v])=>`<a href="#${id}" aria-label="${v}"></a>`).join('')}</div><a href="#projects">Scroll to explore ↓</a></div></section>`;
 const projects=`<section class="paper chapter" id="projects"><div class="frame">${tag('04 / Technical projects')}<div class="section-top"><h2>Selected studies<span>.</span></h2><div class="filters js-only" role="group" aria-label="Project collection"><button data-group="studies" aria-pressed="true">Independent</button><button data-group="workshops" aria-pressed="false">Workshops</button></div></div><div class="cards" data-cards="studies">${profile.studies.map(card).join('')}</div><div data-cards="workshops"><h3 class="fallback-head">Guided SUTD workshops</h3><div class="cards">${work.projects.map(card).join('')}</div><p class="source-note">${esc(work.programme.title)} · ${esc(work.programme.dates)} · Team showcase</p></div></div></section>`;
 const timeline=`<details class="milestone-list"><summary>Personal development timeline</summary><ol>${[['2022','Football','My school team achieved third place in the NSG South Zone.'],['2024','Mathematics','My first of three successive SMO entries earned a Senior Section Honourable Mention.'],['2025','Piano','I earned a Merit in ABRSM Grade 5 Piano Performance.'],['2026','Computing','I explained the route planner and JetArm in our SUTD workshop showcase.']].map(([y,t,b])=>`<li><time>${y}</time><div><strong>${t}</strong><p>${b}</p></div></li>`).join('')}</ol></details>`;
 const profileSection=`<section class="dark chapter" id="profile"><div class="frame columns"><div>${tag('02 / Personal profile')}<h2>How I think<span>.</span></h2><p class="lead">${esc(profile.profile)}</p><p>In the SUTD team showcase, my presentation connected the campus delivery simulation to the JetArm pickup. Both raised a question I could check against the evidence: which decision should I inspect first?</p><a class="text-link" href="${profile.showcase}">View the team showcase ↗</a>${timeline}</div><div><div class="constellation"><div class="node-center">Maximilian</div>${['taylor','ising','jetarm'].map((id,i)=>`<a class="node n${i}" data-interest="${id}" href="${id}.html">${['Mathematics','Physics','Robotics'][i]} ↗</a>`).join('')}<span class="const-caption">INTEREST CONSTELLATION</span></div><div class="interest-note js-only" aria-live="polite"><p>Choose an interest to inspect its connection to a project.</p></div></div></div></section>`;
-const makeInspector=()=>`<dialog aria-label="Certificates and medals"><div class="viewer-head"><span data-count></span><div><button data-full>Full screen</button> <button data-close>Close ×</button></div></div><div data-display></div><div class="viewer-controls"><button data-prev>← Previous</button><button data-next>Next →</button></div></dialog><script type="application/json" id="media-data">${JSON.stringify(gallery)}</script>`;
-const archiveView=`<div class="archive-view js-only" aria-label="Achievement exhibition"><div class="archive-stage" tabindex="0" role="group" aria-label="Selected achievement, use left and right arrows"><div class="archive-ring" style="--radius:${Math.ceil(121/Math.tan(Math.PI/scans.length))}px">${scans.map(([y,t,s,r],i)=>`<div class="archive-panel" style="--a:${i*360/scans.length}deg" aria-hidden="true"><small>${y} / ${esc(s)}</small><strong>${esc(r)}</strong><span>${esc(t)}</span></div>`).join('')}</div></div><div class="archive-controls"><button type="button" data-aw-prev aria-label="Previous achievement">←</button><output data-aw-count aria-live="polite"></output><button type="button" data-aw-inspect data-media="0">Inspect</button><button type="button" data-aw-next aria-label="Next achievement">→</button></div></div>`;
+
+
 const gallery=scans.map(([year,title,detail,result,file])=>['image',file,[title,result,year,detail].join(' · ')]);
 
-const archiveRows=Object.entries(groups).map(([name,rows],i)=>`
-  <article class="cert-group" id="cert-group-${i}">
-    <h3>${esc(name)}</h3>
-  <div class="cert-previews">${rows.map(([year,title,detail,result,file],i)=>`<a href="media/${file}" data-media="${scans.indexOf(rows[i])}"><img loading="lazy" src="media/${file}" alt="${esc(title)} · ${esc(result)} · Maximilian Moyzes"><small>${year} / ${esc(result)} ↗</small><h4>${esc(title)}</h4><p>${esc(detail)}</p></a>`).join('')}</div>
 
-  </article>`).join('');
-const certificates=`<section id="certificates" class="chapter dark"><div class="frame">
-  ${tag('Evidence archive')}<h2>Certificates <em>& awards.</em></h2>
-  <nav class="cert-nav" aria-label="Certificate categories">${Object.keys(groups).map((name,i)=>`<a href="#cert-group-${i}">${esc(name)}</a>`).join('')}</nav>
-  <div class="cert-groups">${archiveRows}</div></div></section>`;
-const academics=`<section class="paper chapter" id="academics"><div class="frame columns"><div>${tag('03 / Achievements')}<h2>Awards <em>&amp; honours.</em></h2><p class="lead">Explore my results in mathematics, computing, football and music. Select Inspect to see the certificate or medal for each award.</p>${scopeNote}${archiveView}</div><ul class="archive">${awards}</ul>${makeInspector()}</div></section>`;
+
+
+
+
+
+
+
+
+
+const academics=require('./src/hall.cjs')(groups,esc,tag);
 const progression=`<details class="progression"><summary>Follow the football seasons</summary><ol>${[['2022','NSG South Zone','Third place'],['2024','NSG League One','Fifth–eighth'],['2025','B Division League One','Gold']].map(([y,t,r])=>`<li><time>${y}</time><strong>${r}</strong><span>${t}</span></li>`).join('')}</ol></details>`;
 const pursuits=`<section class="warm chapter" id="pursuits"><div class="frame">${tag('05 / Nonacademic pursuits')}<h2>Beyond the desk<span>.</span></h2><div class="pursuits">${profile.pursuits.map(([title,body],i)=>`<article><div class="pict p${i}" aria-hidden="true">${['◎','⇄','♩','♞'][i]}</div><h3>${title}</h3><p>${esc(body)}</p></article>`).join('')}</div>${progression}</div></section>`;
 const tunnel=`<div class="tunnel" aria-hidden="true"><div class="tunnel-track">${Array.from({length:8},(_,i)=>`<i style="--depth:${i}"></i>`).join('')}<b></b></div></div>`;
 const finale=`<section id="aspirations" class="dark chapter horizon">${tunnel}<div class="frame">${tag('06 / Aspirations')}<h2>What can a simple<br><em>model tell us?</em></h2><p class="lead">${esc(profile.aspiration)}</p><div class="road"><a href="ising.html"><small>COMPLETED</small> Ising simulation ↗</a><span aria-hidden="true">→</span><div class="branch"><a href="#future"><small>LEARNING GOAL</small> Algorithms and C++</a><a href="#directions"><small>EXPLORATION</small> Research and work shadowing</a></div></div><div class="road-notes"><details id="future"><summary>Future learning</summary><p>Keep working on Olympiad problems, deepen Python skills and learn algorithms and C++.</p></details><details id="directions"><summary>Possible directions</summary><p>Explore how researchers and practitioners evaluate models in engineering, artificial intelligence and quantitative finance.</p></details></div><a class="btn mint" href="review.html">Open Quick Review ↗</a> <a class="closing-link" href="${profile.repo}">GitHub ↗</a> <a class="closing-link" href="#projects">Featured projects ↑</a></div></section>`;
-write('index.html',html('The architecture of curiosity',`<main id="main">${hero}${projects}${profileSection}${academics}${certificates}${pursuits}${finale}</main>`,('<script defer src="core.js"></script>'+(portrait?'<script defer src="media/portrait-points.js"></script>':''))));
+write('index.html',html('The architecture of curiosity',`<main id="main">${hero}${projects}${profileSection}${academics}${pursuits}${finale}</main>`,('<link rel="stylesheet" href="hall.css"><script defer src="hall.js"></script><script defer src="core.js"></script>'+(portrait?'<script defer src="media/portrait-points.js"></script>':''))));
 const evidence=(m)=>m.map(([kind,file,cap,poster],i)=>`<figure class="evidence">${kind==='document'?`<a href="media/${file}" class="document-link" data-media="${i}">Read document ↗</a>`:kind==='video'?`<video controls playsinline preload="none" poster="media/${poster}" aria-label="${esc(cap)}"><source src="media/${file}" type="video/mp4"></video>`:kind==='animation'?`<a href="media/${file}" data-media="${i}"><img loading="lazy" src="media/delivery-still.png" alt="Play campus replay"></a>`:`<a href="media/${file}" data-media="${i}"><img loading="lazy" src="media/${file}" alt="${esc(cap)}"></a>`}<figcaption>${esc(cap)} <button class="js-only" data-media="${i}">Inspect ↗</button></figcaption></figure>`).join('');
 for(const p of deck){
  const own=!!p.url,credits=own?p.credit:p.credit+' '+(p.role||({jetarm:'My section of the showcase explained perception and the pickup.',delivery:'My section explained the route planner and the safety check.',thymio:'Veera presented the lettering sequence. This exhibit documents the team’s work.'}[p.id])||'');

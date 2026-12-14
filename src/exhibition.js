@@ -1,23 +1,5 @@
 (() => {
-  const exhibition=document.querySelector('.archive-view');
-  if(!exhibition)return;
-  const ring=exhibition.querySelector('.archive-ring'),stage=exhibition.querySelector('.archive-stage');
-  const panels=Array.from(ring.children),rows=Array.from(document.querySelectorAll('#academics .archive li'));
-  let selected=0,rotation=0,start=null;
-  function turn(direction){
-    rotation+=direction;selected=((rotation%panels.length)+panels.length)%panels.length;
-    ring.style.setProperty('--rotation',(-rotation*360/panels.length)+'deg');
-    exhibition.querySelector('[data-aw-inspect]').dataset.media=String(selected);
-    rows.forEach((r,i)=>r.classList.toggle('selected',i===selected));
-    exhibition.querySelector('output').textContent=(selected+1)+' / '+panels.length+' · '+panels[selected].querySelector('strong').textContent;
-    stage.setAttribute('aria-label',panels[selected].textContent+'. Use left and right arrows.');
-  }
-  exhibition.querySelector('[data-aw-prev]').onclick=()=>turn(-1);
-  exhibition.querySelector('[data-aw-next]').onclick=()=>turn(1);
-  stage.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();turn(e.key==='ArrowRight'?1:-1)}});
-  stage.addEventListener('pointerdown',e=>{start=e.clientX;stage.setPointerCapture(e.pointerId)});
-  stage.addEventListener('pointerup',e=>{if(start!==null&&Math.abs(e.clientX-start)>25)turn(e.clientX<start?1:-1);start=null});
-  stage.addEventListener('pointercancel',()=>start=null);turn(0);
+  if(!document.querySelector('#academics'))return;
   const links={
     taylor:['Mathematics','Olympiad problems and Taylor approximations offer two ways to investigate an unfamiliar question.','Explore Taylor series'],
     ising:['Physics','The Ising simulation connects four neighbouring spins to the pattern visible across the lattice.','Explore the Ising model'],
