@@ -40,3 +40,14 @@ header{position:sticky;top:0;z-index:5;background:#10191df7;border-bottom:1px so
 .cert-group:target h3{color:var(--mint)}
 @media(max-width:1100px){.head nav{gap:12px;font-size:13px}}
 @media(max-width:820px){.cert-previews,.cert-groups{grid-template-columns:1fr}.cert-nav{gap:7px}.cert-nav a{font-size:13px;padding:8px}}
+
+.cert-groups{display:block}
+.cert-group{margin-top:52px;border-top:1px solid #385149;padding-top:28px;scroll-margin-top:14px}
+.cert-previews{grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin-top:22px}
+.cert-previews a{display:block;min-width:0}
+.cert-previews img{aspect-ratio:1.25;background:#1b2a2e;padding:12px;border:1px solid #36524c;transition:border-color .25s}
+.cert-previews a:hover img{border-color:var(--mint)}
+.cert-previews h4{margin:0;font-size:21px;line-height:1.2;font-weight:500;letter-spacing:-.025em}
+.cert-previews p{margin-top:6px;font-size:14px}
+@media(max-width:900px){.cert-previews{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.cert-previews{grid-template-columns:1fr}}

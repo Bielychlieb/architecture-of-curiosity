@@ -18,45 +18,59 @@
       "2026",
       "Singapore Mathematical Olympiad",
       "Open Section",
-      "Bronze"
+      "Bronze",
+      "smo-open.jpg"
     ],
     [
       "2025",
       "Australian Intermediate Mathematics Olympiad",
       "Year 10",
-      "Distinction"
+      "Distinction",
+      "aimo.jpg"
     ],
     [
       "2025",
       "Singapore Mathematical Olympiad",
       "Senior Section",
-      "Bronze"
+      "Bronze",
+      "smo-senior.jpg"
     ],
     [
       "2024",
       "Singapore Mathematical Olympiad",
       "Senior Section",
-      "Honourable Mention"
+      "Honourable Mention",
+      "smo-mention.jpg"
     ]
   ],
   "Computing & cybersecurity": [
     [
+      "2026",
+      "Singapore Informatics League",
+      "2026 competition",
+      "Bronze",
+      "sil.jpg"
+    ],
+    [
       "2025",
       "Youth Cyber Exploration Programme CCTF",
-      "Cybersecurity",
-      "Fourth place"
+      "Central Capture-the-Flag · Group",
+      "Fourth place",
+      "ycep-group.jpg"
     ],
     [
       "2024",
       "YBN CTF",
       "Cybersecurity",
-      "Finalist"
+      "Finalist",
+      "ybn.jpg"
     ],
     [
       "2025",
       "Youth Cyber Exploration Programme",
       "Programme award",
-      "Consolation"
+      "Consolation",
+      "ycep.jpg"
     ]
   ],
   "Football": [
@@ -64,25 +78,29 @@
       "2025",
       "National School Games",
       "B Division · League One",
-      "Gold"
+      "Gold",
+      "nsg-gold.jpg"
     ],
     [
       "2024",
       "ESPZEN Junior Super League",
       "U14 Championship",
-      "Runner-up"
+      "Runner-up",
+      "espzen.jpg"
     ],
     [
       "2024",
       "National School Games",
       "League One",
-      "5th–8th"
+      "5th–8th",
+      "nsg-league.jpg"
     ],
     [
       "2022",
       "National School Games",
       "South Zone",
-      "Third place"
+      "Third place",
+      "nsg-zone.jpg"
     ]
   ],
   "Music": [
@@ -90,15 +108,8 @@
       "2025",
       "ABRSM",
       "Grade 5 Piano Performance",
-      "Merit"
-    ]
-  ],
-  "Other distinctions": [
-    [
-      "2026",
-      "SIL",
-      "Portfolio entry",
-      "Bronze"
+      "Merit",
+      "piano.jpg"
     ]
   ]
 }
