@@ -135,6 +135,11 @@ function show(k){
  current=wrap(k)
  const row=rows[ids[current]]
  caption($('#lens .caption'),current)
+ const story=$('#lens .story'),id=row.id.slice(6)
+ const link=row.dataset.discipline==='Football'?['season-'+id,'Football season']:id==='piano'?['piano','Piano practice']:row.dataset.discipline==='Mathematics'?['profile','Mathematical interests']:['projects','Technical projects']
+ story.href='#'+link[0];story.textContent=link[1]+' ↗'
+ story.onclick=async e=>{e.preventDefault();await close();location.hash=link[0];document.getElementById(link[0])?.scrollIntoView()}
+
  photo.alt=row.querySelector('img').alt
  photo.src=row.querySelector('img').src
  reset()
@@ -153,17 +158,20 @@ function fly(reverse){
  const anim=flight
  return anim.finished.catch(()=>{}).finally(()=>{if(flight===anim)pan.style.overflow=''})
 }
-function inspect(el){
+let originalIds
+function inspect(el,index,scope){
+ if(scope){originalIds=ids;ids=scope;all('#lens .hdesk button').forEach(b=>b.disabled=ids.length===1)}
+
  focusBefore=el;scrollBefore=scrollY
- origin=el.matches('.record')?el.querySelector('img'):cards[ids[wrap(goal)]].querySelector('img')
- if(!origin.closest('.record')){pos=goal;v=0;draw()}
+ origin=index!==undefined||el.matches('.record')?el.querySelector('img'):cards[ids[wrap(goal)]].querySelector('img')
+ if(index===undefined&&!origin.closest('.record')){pos=goal;v=0;draw()}
  sourceRect=origin.getBoundingClientRect()
- if(origin.closest('.record')){
+ if(index!==undefined||origin.closest('.record')){
  const r=origin.naturalWidth/origin.naturalHeight||1,w=Math.min(sourceRect.width,sourceRect.height*r)
  sourceRect={left:sourceRect.left+(sourceRect.width-w)/2,top:sourceRect.top+(sourceRect.height-w/r)/2,width:w,height:w/r}
  }
  lens.showModal();document.body.style.overflow='hidden'
- show(el.matches('.record')?ids.indexOf(rows.indexOf(el)):goal)
+ show(index!==undefined?ids.indexOf(index):el.matches('.record')?ids.indexOf(rows.indexOf(el)):goal)
  opened=current;origin.style.visibility='hidden';vault.classList.add('viewing')
  control('close').focus({preventScroll:true})
  fly(false)
@@ -183,6 +191,7 @@ async function close(){
  origin.style.visibility=''
  lens.close();lens.classList.remove('leaving');document.body.style.overflow=''
  focusBefore.focus({preventScroll:true});scrollTo({top:scrollBefore,behavior:'instant'})
+ if(originalIds){ids=originalIds;originalIds=null;all('#lens .hdesk button').forEach(b=>b.disabled=ids.length===1)}
  closing=false;schedule()
 }
 lens.oncancel=e=>{e.preventDefault();close()}
@@ -225,7 +234,7 @@ addEventListener('scroll',()=>{if(visible&&!lens.open)scrollCamera()},{passive:t
 
 $('.hactions a').onclick=()=>$('.immersive [data-filter]').click()
 all('[data-filter]').forEach(button=>button.onclick=()=>{
- if(!chart.hidden)toggleMap()
+ if(!chart.hidden&&button.closest('#certificates'))toggleMap()
  const name=button.dataset.filter,old=ids[wrap(goal)]
  ids=[]
  rows.forEach((r,i)=>{
@@ -240,42 +249,39 @@ all('[data-filter]').forEach(button=>button.onclick=()=>{
  all('[data-filter]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.filter===name))
  all('#lens .hdesk button').forEach(b=>b.disabled=ids.length===1)
  pos=Math.max(0,ids.indexOf(old));v=0;select(pos)
+ if(!chart.hidden)galaxy.target(name)
  if(!still())hOrbit.animate([{scale:'.89',opacity:.4},{scale:'1',opacity:1}],460)
 })
 const chart=$('.starChart'),overview=$('.overview')
+
+const galaxy=setupGalaxy({chart,rows,still,lens,inspect,filter:name=>all('.immersive [data-filter]').find(b=>b.dataset.filter===name)?.click()})
 function toggleMap(){
  const open=chart.hidden
- if(open&&ids.length!==rows.length)$('.immersive [data-filter]').click()
  chart.hidden=!open;vault.hidden=open
  $('.immersive .hdesk').hidden=open;$('.inspect').hidden=open
  overview.setAttribute('aria-expanded',open)
- overview.textContent=open?'Return to exhibition':'Achievement constellation'
+ overview.textContent=open?'Return to exhibition':'Achievement Galaxy'
  if(open){
- chart.querySelectorAll('button').forEach((b,i)=>b.setAttribute('aria-pressed',i===wrap(goal)))
- chart.querySelector('[aria-pressed=true]').focus({preventScroll:true})
- chart.scrollIntoView({block:'center',behavior:still()?'instant':'smooth'})
+ galaxy.target($('.immersive [aria-pressed=true]').dataset.filter)
+ chart.querySelector('.centre').focus({preventScroll:true})
  }else{draw();schedule()}
+ $('.immersive').scrollIntoView({block:'start',behavior:still()?'instant':'smooth'})
 }
 overview.onclick=toggleMap
-for(const category of new Set(rows.map(r=>r.dataset.discipline))){
- const cluster=document.createElement('div'),heading=document.createElement('h4')
- heading.textContent=category
- cluster.append(heading);chart.append(cluster)
- rows.forEach((row,i)=>{
- if(row.dataset.discipline!==category)return
- const b=document.createElement('button'),img=row.querySelector('img').cloneNode()
- b.append(img);b.title=img.alt;b.style.animationDelay=-i*.83+'s'
- b.onclick=()=>{
- const start=img.getBoundingClientRect()
- toggleMap();pos=i;v=0;select(i)
- vault.focus({preventScroll:true})
- const end=cards[i].querySelector('img').getBoundingClientRect()
- if(!still()&&end.width)cards[i].animate([{translate:(start.x+start.width/2-end.x-end.width/2)+'px '+(start.y+start.height/2-end.y-end.height/2)+'px',scale:start.width/end.width},{translate:'0px 0px',scale:1}],{duration:570,easing:'ease-out'})
- vault.scrollIntoView({block:'center',behavior:still()?'instant':'smooth'})
+all('[data-proof]').forEach(el=>{
+ const i=rows.findIndex(r=>r.id==='award-'+el.dataset.proof)
+ if(i<0)return
+ el.onclick=e=>{
+ e.preventDefault()
+ const scope=rows.map((r,j)=>r.dataset.discipline===rows[i].dataset.discipline?j:-1).filter(j=>j>=0)
+ inspect(el,i,scope)
  }
- cluster.append(b)
- })
-}
-new IntersectionObserver(([entry])=>chart.classList.toggle('inFrame',entry.isIntersecting)).observe(chart)
+})
+all('[data-galaxy]').forEach(el=>el.onclick=e=>{
+ e.preventDefault()
+ if(chart.hidden)toggleMap()
+ const i=rows.findIndex(r=>r.id==='award-'+el.dataset.galaxy)
+ if(i>=0)galaxy.locate(i)
+ $('.immersive').scrollIntoView({block:'start'})
+})
 })();
-

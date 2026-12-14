@@ -1,0 +1,94 @@
+
+#pursuits{--honey:#f3cf94;--rim:#e9cba344;background:linear-gradient(#101814,#302019 5%,#281b16 48%,#34231c 85%,#201812);color:#faf1df}
+#pursuits h2{font-size:clamp(46px,6.2vw,100px);margin:22px 0 0}
+#pursuits em,#pursuits .eyebrow,.folio,.seasons time{color:var(--honey)}
+#pursuits p{font-size:clamp(16px,1.25vw,20px);line-height:1.68;color:#e8dac8}
+#pursuits .aside{font-size:14px;color:#d0bfa8}
+#pursuits .subtitle{margin-top:10px}
+#pursuits button{border:1px solid var(--rim);min-height:44px;border-radius:30px;color:#f9eedc;cursor:pointer}
+#pursuits button:hover,#pursuits button[aria-pressed=true]{background:#f5dfba;color:#2b1914}
+#pursuits :focus-visible{outline:3px solid var(--mint);outline-offset:3px}
+.tokens{position:relative;display:grid;grid-template-columns:repeat(4,1fr);margin:48px 0 70px;background:radial-gradient(ellipse at 50% 70%,#80532c50,transparent 70%);isolation:isolate}
+.tokens:before{position:absolute;content:"";inset:32% 8% 22%;border:1px solid var(--rim);border-radius:50%;transform:rotate(-5deg);z-index:-1}
+.tokens a{display:grid;justify-items:center;text-decoration:none;font:italic clamp(18px,2vw,30px) Georgia;padding:8px 0}
+.tokens a:hover{color:var(--honey)}
+.tokens canvas{width:100%;aspect-ratio:1.35;height:auto;min-width:0}
+.tokens a:nth-child(even){translate:0 10%}
+.documentary{display:grid;grid-template-columns:1.05fr 1fr;gap:clamp(28px,6vw,98px);align-items:start}
+.installation{position:sticky;top:clamp(85px,15vh,175px);border-block:1px solid var(--rim);background:radial-gradient(ellipse at 50% 55%,#513724,#1d1512 80%);margin:0;overflow:hidden}
+.installation div{display:flex;justify-content:space-between;gap:6px;align-items:center;padding:10px 16px}
+.installation span,.folio,.installation figcaption{font:12px/1.45 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--honey)}
+.installation canvas{display:block;width:100%;height:clamp(245px,36vw,56vh)}
+.installation figcaption{padding:12px 16px;text-align:center;color:#ead3b7}
+.scripts{min-width:0;grid-column:2}
+.installation[hidden]+.scripts{grid-column:1/-1;max-width:800px;margin:auto}
+.scene{padding:42px 0 110px;scroll-margin-top:12px;border-top:1px solid var(--rim)}
+.scene h3,.coda h3{font:normal clamp(34px,4vw,68px)/1.06 Georgia;margin:16px 0 28px;letter-spacing:-.04em}
+.scene h4{font:normal clamp(19px,1.6vw,25px) Georgia;margin:4px 0;color:#fff1d9}
+.scene a{color:var(--mint);text-decoration:underline;text-underline-offset:4px}
+.seasons{position:relative;list-style:none;padding:0 0 0 24px;margin:40px 0;border-left:1px solid var(--rim)}
+.seasons:before{position:absolute;content:"";left:-7px;top:var(--season,0);width:13px;height:13px;background:#fee0a8;box-shadow:0 0 17px #fcd888;border-radius:50%}
+.seasons li,.musicProof{display:flex;align-items:center;gap:22px;scroll-margin-top:110px;font-size:14px;color:#e3d1b6;padding:18px 0;border-bottom:1px solid var(--rim)}
+.seasons li:target,.musicProof:target{background:#ffce8120}
+.seasons b{font-size:17px;color:var(--honey)}
+.proof{display:grid;place-items:center;gap:6px;flex:none;font-size:13px}
+.proof img{width:clamp(84px,9vw,140px);height:clamp(112px,12vw,180px);object-fit:contain;filter:drop-shadow(0 10px 13px #0c0706a0)}
+.film{display:flex;overflow:auto;gap:16px;scroll-snap-type:x mandatory;perspective:700px;padding:20px 6px;scrollbar-color:#b49871 #291f16}
+.film .proof{scroll-snap-align:center;transform:rotateY(-12deg);transition:transform .4s}
+.film .proof:hover{transform:rotateY(0)}
+.film img,.musicProof img{width:clamp(135px,14vw,210px);height:220px}
+.demo{margin:22px 0}
+.choices{display:flex;flex-wrap:wrap;gap:8px;font-size:14px}
+.demo p{min-height:5em}
+.phrase,.branches{display:flex;gap:5px;margin-top:22px}
+.phrase span{flex:1;text-align:center;border-bottom:2px solid var(--rim);padding:10px 0;font:20px Georgia}
+.phrase .out{opacity:.4}.phrase .playing,.steps .playing,.branches .playing{color:var(--honey);border-color:var(--honey);background:#f4d2951a}
+.branches{display:grid;grid-template-columns:1fr 1fr;text-align:center}
+.branches span{padding:10px;border-top:1px solid var(--rim)}
+.branches span:first-child{grid-column:1/-1}
+.coda{text-align:center;padding-top:60px;border-top:1px solid var(--rim)}
+.coda p{max-width:680px;margin:auto}
+html:not(.js) .demo,html:not(.js) .tokens canvas{display:none}
+@media(max-width:850px){
+.documentary{display:block}.installation{top:66px;z-index:7;background-color:#261a14}
+.installation canvas{height:clamp(120px,27svh,295px)}
+.installation div{padding:3px 8px}.installation figcaption{font-size:10px;padding:5px}
+.scene,.seasons li{scroll-margin-top:calc(27svh + 150px)}
+.tokens{grid-template-columns:1fr 1fr}.tokens canvas{max-width:230px}
+.seasons li,.musicProof{gap:12px}.choices button{font-size:13px;padding:6px 10px}
+.scene{padding:30px 0 58px}
+}
+@media(max-height:540px) and (max-width:850px){.installation{position:relative;top:0}.scene,.seasons li{scroll-margin-top:10px}}
+
+.immersive{scroll-margin-top:18px}
+.starChart{position:relative;margin:auto;--glint:#bbdec9}
+.cosmos{position:relative;height:clamp(540px,48vw,710px);isolation:isolate;touch-action:pan-y;user-select:none;cursor:grab}
+.cosmos canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.gTools{display:flex;gap:7px;justify-content:center;margin-top:12px}
+#academics .gTools button{min-width:44px;min-height:40px;padding:4px 12px}
+#academics .cosmos button{position:absolute;left:0;top:0;will-change:transform;touch-action:pan-y}
+#academics .centre{width:96px;height:96px;background:radial-gradient(circle,#304937,#11221ee6);border-radius:50%;font:10px var(--mono);letter-spacing:.09em;text-transform:uppercase;box-shadow:0 0 48px #baffcb20;z-index:4}
+.centre b{display:block;font:italic 34px Georgia}
+#academics .clusterTitle{background:#101914ee;color:var(--glint);font:italic clamp(16px,1.45vw,24px) Georgia;white-space:nowrap;box-shadow:0 5px 20px #0004;z-index:6}
+#academics .satellite{border-radius:3px;padding:0;border:none;display:grid;place-items:center;background:transparent;perspective:900px;min-height:0;grid-template:100% / 100%}
+.satellite img{min-width:0;min-height:0;object-fit:contain;grid-area:1/1;max-height:100%;max-width:100%;width:auto;height:auto;border:2px solid #cfcab8;box-shadow:0 2px #676252,0 5px #312d22,0 15px 25px #0009}
+.satellite span{position:absolute;top:calc(100% + 8px);font-size:14px;line-height:1.25;width:115%;color:#faf6ee}
+.satellite small{display:block;color:var(--glint);margin-top:4px;font:12px var(--mono)}
+.satellite:is(:hover,:focus-visible) img,.satellite.marked img{outline:2px solid var(--mint);outline-offset:4px}
+.gInfo{font-size:14px;color:#cee4d9;min-height:24px;margin:2px auto}
+.story{color:var(--mint);font-size:14px;justify-self:center;text-decoration:underline}
+#lens[open]{grid-template-rows:auto minmax(0,1fr) auto auto}
+@media(max-width:760px){#academics .centre{width:78px;height:78px;font-size:9px}.centre b{font-size:26px}.satellite span{font-size:12px}.satellite small{font-size:11px}#academics .clusterTitle{font-size:15px;padding:6px 10px}}
+@media(max-height:520px){#lens[open]{gap:2px}.story{font-size:12px}}
+
+.film>div{scroll-snap-align:center;text-align:center;flex:none}
+.film small{display:block;margin-top:10px;font-size:13px;line-height:1.4;color:#edd3a6}
+.film{scroll-behavior:smooth}
+@media(max-width:850px){.installation{top:60px}.scene,.seasons li{scroll-margin-top:calc(27svh + 92px)}}
+@media(max-height:540px) and (max-width:850px){.installation{top:0}.scene,.seasons li{scroll-margin-top:12px}}
+@media(prefers-reduced-motion:reduce){.film,.film *{scroll-behavior:auto!important;transition:none!important}}
+:root.paused .film,:root.paused .film *{scroll-behavior:auto;transition:none}
+:root:not(.paused) .tokens:before{background:linear-gradient(100deg,transparent 30%,#eed09c12,transparent 70%) 0 0/220%;animation:threadLight 6s ease-in-out infinite alternate}
+@keyframes threadLight{to{background-position:100% 0}}
+@media(prefers-reduced-motion:reduce){:root .tokens:before{animation:none!important}}
+
