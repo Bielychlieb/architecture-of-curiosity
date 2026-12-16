@@ -88,7 +88,7 @@ window.geometryPlot=function(canvas){
  }
  const {intro,transition,blend,modeMix,fromMode,phase,separation,clock,leave}=s.anim
  const smooth=v=>clamp(v)**2*(3-2*clamp(v))
- const progress=intro<2.65?intro<.42?0:intro<1.23?1+(intro-.42)/.81:2+2*clamp((intro-1.23)/1.42):phase
+ const progress=intro<2.65?intro<.55?smooth((intro-.32)/.23):intro<1.23?1+(intro-.55)/.68:2+2*clamp((intro-1.23)/1.42):phase
  const splitAmount=separation*smooth(progress-3)
  const steps=max(1,Math.round(U/22))
  function opacity(alpha,fn){
@@ -134,7 +134,7 @@ window.geometryPlot=function(canvas){
  if(modeMix<1)opacity(full*(1-modeMix),()=>drawMode(fromMode))
  opacity(full*modeMix,()=>drawMode(mode))
  const construction=mode===4?1:1-full
- if(intro>=2.65)opacity(1-Math.abs(progress-1),()=>points(g.tube?base:screen,g.tube?1:2))
+ opacity(1-Math.abs(progress-1),()=>points(g.tube?base:screen,g.tube?1:2))
  const end=intro<1.23?Math.floor(smooth(progress-1)*U):U
  const curveOpacity=intro<2.65?1:smooth(progress-1)
  const index=Math.round(position*U)
@@ -175,7 +175,7 @@ window.geometryPlot=function(canvas){
  }
  }
  })
- if(g.tube&&mode!==1&&mode!==3)opacity(section,()=>stroke(screen,index*row,index*row+V,1,'#efcb8d',1.5))
+ if(g.tube&&(stage===3||splitAmount>0||mode!==1&&mode!==3))opacity(section,()=>stroke(screen,index*row,index*row+V,1,'#efcb8d',1.5))
  }
  if((mode===4||splitAmount>.02||stage===3)&&progress>2.75){
  const i=g.tube?index:Math.floor(U*.38),j=Math.floor(V*.39),idx=i*row+j

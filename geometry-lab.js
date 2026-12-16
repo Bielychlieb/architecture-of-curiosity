@@ -13,7 +13,7 @@ let intro=paused?3:0,blend=1,transition=null,fromMode=0,modeMix=1,separation=0,p
 function finishEntrance(){intro=3;transition=null;blend=1;request()}
 const plot=geometryPlot(canvas),camera=geometryCamera(canvas,request,()=>paused)
 const inputMap=new Map(),flap=$('[data-flap]')
-let storedScroll=0
+let storedScroll=0,hasExplored=false
 function request(){if(!raf&&visible&&!document.hidden)raf=requestAnimationFrame(frame)}
 function resize(){plot.resize();request()}
 function sync(){
@@ -91,7 +91,7 @@ function frame(now){
  slow=dt>.035?slow+1:Math.max(0,slow-1)
  if(slow>22&&!s.reduced){
  s.reduced=true;plot.economy()
- if(!lab.open&&!manual&&s.g.id==='trefoil'){s.U=Math.min(s.U,84);s.V=Math.min(s.V,s.g.id==='klein'?20:12);writeRange('U',s.U);writeRange('V',s.V);dirty=true}
+ if(!lab.open&&!manual&&s.g.id==='trefoil'&&!hasExplored){s.U=Math.min(s.U,84);s.V=Math.min(s.V,s.g.id==='klein'?20:12);writeRange('U',s.U);writeRange('V',s.V);dirty=true}
  }
  }
  intro=paused?3:Math.min(3,intro+dt)
@@ -107,7 +107,7 @@ function frame(now){
  s.mesh=generate(s.g,s.params,s.U,s.V,transition===s.mesh?null:s.mesh);dirty=false
  }
  if(s.g.tube&&!manual&&dt){
- s.position=(s.position+dt*.042)%1
+ if(document.activeElement!==inputMap.get('t').input)s.position=(s.position+dt*.042)%1
  if(lab.open&&document.activeElement!==inputMap.get('t').input)writeRange('t',s.position)
  }
  const leave=lab.open||paused?0:Math.max(0,Math.min(1,-space.getBoundingClientRect().top/space.clientHeight))
@@ -115,9 +115,10 @@ function frame(now){
  const view=camera.update(dt,s.speed*s.g.rate,leave,Math.max(0,1-intro/2.8),Math.sin(Math.PI*blend))
  plot.render(s,view)
  fallback.style.visibility='hidden'
- const stat=s.U+' × '+s.V+'  ·  '+s.mesh.count.toLocaleString('en')+' vertices  ·  '+s.g.modes[s.mode]
+ const display=s.stage<4?steps[s.stage].lastChild.textContent:s.split?'Exploded':s.g.modes[s.mode]
+ const stat=s.U+' × '+s.V+'  ·  '+s.mesh.count.toLocaleString('en')+' vertices  ·  '+display
  if($('.labStat').textContent!==stat)$('.labStat').textContent=stat
- if(flap&&!paused){
+ if(flap&&!paused&&!lab.open){
  const subject=['Mathematics','Computing','Physics'][Math.floor(clock/5.5)%3]
  if(flap.textContent!==subject){flap.textContent=subject;flap.animate?.([{transform:'rotateX(-75deg)',opacity:.4},{transform:'rotateX(0deg)',opacity:1}],{duration:210})}
  }
@@ -145,8 +146,8 @@ $('[data-assemble]').onclick=()=>{
 open.hidden=false
 open.onclick=()=>{
  finishEntrance();
- storedScroll=scrollY;lab.showModal();document.body.style.overflow='hidden'
- $('.labMount').append(figure);visible=true;lab.scrollTop=0;shape.focus({preventScroll:true});resize()
+ hasExplored=true;storedScroll=scrollY;lab.showModal();document.body.style.overflow='hidden'
+ $('.labMount').append(figure);visible=true;lab.scrollTop=0;$('.labGrid').scrollTop=0;shape.focus({preventScroll:true});resize()
 }
 $('[data-leave]').onclick=()=>lab.close()
 lab.onclose=()=>{

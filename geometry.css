@@ -81,3 +81,46 @@
 .mathRule mark{background:#ebc27728;color:#ffdc9f}
 .labFallback{font:14px/1.5 Georgia;color:var(--mint);position:absolute;inset:auto 12px 38px;text-align:center}
 
+
+/* Leave room for the mathematical drawing while the controls scroll. */
+#geometryLab .labPick label{flex:1}
+#geometryLab .labPick select{min-width:0}
+#geometryLab .labTop{z-index:6}
+#geometryLab .labStat{pointer-events:none}
+#geometryLab .labRanges input{scroll-margin-block:14px}
+#geometryLab button:focus-visible{outline-offset:1px}
+@media(max-width:380px){
+ #geometryLab .labStat{font-size:9px;letter-spacing:-.2px}
+ #geometryLab .plate-head{left:10px;letter-spacing:.7px}
+ #geometryLab .labPick select{font-size:14px;padding:6px}
+ #geometryLab h2{font-size:20px}
+}
+@media(min-width:821px) and (max-height:840px){
+ #geometryLab .labLeft{position:relative;top:auto;align-self:stretch}
+ #geometryLab .labMount{position:sticky;top:85px;z-index:3;background:#11211f}
+ #geometryLab{scroll-padding-top:76px}
+}
+@media(orientation:landscape) and (max-height:600px) and (min-width:560px){
+ #geometryLab{width:100vw;height:100dvh;max-height:none;border:0;overflow:hidden;display:none}
+ #geometryLab[open]{display:grid;grid-template-rows:54px minmax(0,1fr)}
+ #geometryLab .labTop{height:54px;padding:4px 12px}
+ #geometryLab h2{font-size:22px}
+ #geometryLab .labGrid{display:grid;grid-template-columns:1.1fr 1fr;grid-template-rows:auto auto auto auto auto;gap:0 12px;overflow:auto;padding:0 12px;scroll-padding-block:10px}
+ #geometryLab .labLeft{display:contents}
+ #geometryLab .labMount{grid-column:1;grid-row:1/6;position:sticky;top:0;align-self:start;background:#10201d}
+ #geometryLab .specimen{height:calc(100dvh - 62px)}
+ #geometryLab .space{inset:29px 2% 52px}
+ #geometryLab .labPick,#geometryLab .camBar,#geometryLab .labSteps,#geometryLab .labHint,#geometryLab .labRight{grid-column:2}
+ #geometryLab .labRight{padding-bottom:18px}#geometryLab .labPick{padding-top:6px}
+ #geometryLab .labPick select{font-size:14px;margin-bottom:4px;padding:4px}
+ #geometryLab .camBar{margin:4px 0 9px;gap:4px}
+ #geometryLab .camBar button,#geometryLab .labReset button{font-size:12px;padding:4px 6px}
+ #geometryLab .labSteps button{font-size:10px}
+ #geometryLab .labSteps{gap:2px}
+ #geometryLab .labStat{font-size:9px}
+ #geometryLab .plate-head{left:9px;letter-spacing:.5px}
+ #geometryLab .specimen figcaption{font-size:10px;gap:3px}
+ #geometryLab .motion{font-size:11px;padding:4px 6px}
+}
+
+

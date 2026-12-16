@@ -3,7 +3,7 @@ window.geometryCamera=function(canvas,request,still){
  const clamp=(v,a,b)=>Math.min(b,Math.max(a,v))
  function reset(g){target=null;[yaw,pitch]=g.view;zoom=1;angle=velX=velY=x=y=dx=dy=0;request()}
  function orbit(a,b){target=null;yaw+=a;pitch+=b;request()}
- function magnify(k){zoom=clamp(zoom*k,.55,2.6);request()}
+ function magnify(k){target=null;zoom=clamp(zoom*k,.55,2.6);request()}
  canvas.onpointerdown=e=>{
  if(!e.isPrimary||e.button)return
  canvas.setPointerCapture(e.pointerId)
@@ -34,7 +34,7 @@ window.geometryCamera=function(canvas,request,still){
  const f=still()?1:1-Math.exp(-dt*5)
  yaw+=Math.atan2(Math.sin(target[0]-yaw-angle),Math.cos(target[0]-yaw-angle))*f
  pitch+=(target[1]-pitch)*f;zoom+=(1-zoom)*f
- if(still()||Math.abs(pitch-target[1])+Math.abs(Math.sin(target[0]-yaw-angle))<.003)target=null
+ if(still()||Math.abs(pitch-target[1])+Math.abs(Math.atan2(Math.sin(target[0]-yaw-angle),Math.cos(target[0]-yaw-angle)))<.003)target=null
  }
  if(!drag&&dt){
  if(!target)angle+=dt*rate;yaw+=velX*dt;pitch+=velY*dt
